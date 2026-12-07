@@ -1,0 +1,79 @@
+@page "/itemstats"
+@using System.Net.Http.Json
+@using System.Text.Json.Serialization
+@inject HttpClient Http
+
+<div>
+    <!-- Win Rates Table, shows character names, win rates and pick rates -->
+    <h2>Win Rates</h2>
+    <form method = "get">
+        <select name = "rank"></select>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Win Rate</th>
+                <th>Pick Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in items)
+            {
+                <tr>
+                    <td>@item.name</td>
+                    <td>@($"{item.win_rate:F1}%")</td>
+                    <td>@($"{item.pick_rate:F1}%")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+@code {
+    private List<ItemRow> items = new();
+
+    //API Call for deadlock API to return hero stats and assets based on documentation
+    protected override async Task OnInitializedAsync()
+    {
+        var item_stats = await Http.GetFromJsonAsync<List<ItemStatists>>("https://api.deadlock-api.com/v1/analytics/item-stats?bucket=no_bucket");
+        var item_assets = await Http.GetFromJsonAsync<List<ItemAsset>>("https://api.deadlock-api.com/v1/assets/items");
+        double total_matches = item_stats.Sum(item => item.matches);
+        items = item_stats.Select(item => new ItemRow {
+            item_id = item.item_id,
+            name = item_assets.Find(asset => asset.item_id == item.item_id)?.name ?? $"Item {item.item_id}",
+            pick_rate = (item.matches / total_matches) * 100 * 12,
+            win_rate = (item.wins / item.matches) * 100
+            }).ToList();
+    }
+
+    //Class Declarations
+    public class ItemStatists
+    {
+        [JsonPropertyName("item_id")]
+        public int item_id { get; set; }
+
+        [JsonPropertyName("wins")]
+        public double wins { get; set; }
+
+        [JsonPropertyName("matches")]
+        public double matches { get; set; }
+        
+    }
+    public class ItemAsset
+    {
+        [JsonPropertyName("id")]
+        public int item_id { get; set; }
+        
+        [JsonPropertyName("name")]
+        public string name { get; set; } = "";
+    }
+    public class ItemRow
+    {
+        public int item_id { get; set; }
+        public string name { get; set; } = "";
+        public double win_rate { get; set; }
+        public double pick_rate { get; set; }
+    }
+}

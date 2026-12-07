@@ -6,6 +6,9 @@
 <div>
     <!-- Win Rates Table, shows character names, win rates and pick rates -->
     <h2>Win Rates</h2>
+    <form method = "get">
+        <select name = "rank"></select>
+    </form>
     <table>
         <thead>
             <tr>
@@ -19,12 +22,13 @@
             {
                 <tr>
                     <td>@hero.name</td>
-                    <td>@hero.win_rate</td>
-                    <td>@hero.pick_rate</td>
+                    <td>@($"{hero.win_rate:F1}%")</td>
+                    <td>@($"{hero.pick_rate:F1}%")</td>
                 </tr>
             }
         </tbody>
     </table>
+
 </div>
 
 @code {
@@ -35,11 +39,12 @@
     {
         var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>("https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket");
         var hero_assets = await Http.GetFromJsonAsync<List<HeroAsset>>("https://api.deadlock-api.com/v1/assets/heroes");
-        Console.WriteLine($"First asset: {hero_assets?[0].hero_id}, '{hero_assets?[0].name}'");
+        double total_matches = hero_stats.Sum(hero => hero.matches);
         heroes = hero_stats.Select(hero => new HeroRow {
             hero_id = hero.hero_id,
             name = hero_assets.Find(asset => asset.hero_id == hero.hero_id)?.name ?? $"Hero {hero.hero_id}",
-            pick_rate = hero.pick_rate
+            pick_rate = (hero.matches / total_matches) * 100 * 12,
+            win_rate = (hero.wins / hero.matches) * 100
             }).ToList();
     }
 
@@ -49,11 +54,12 @@
         [JsonPropertyName("hero_id")]
         public int hero_id { get; set; }
 
-        [JsonPropertyName("win_rate")]
-        public double win_rate { get; set; }
+        [JsonPropertyName("wins")]
+        public double wins { get; set; }
 
         [JsonPropertyName("matches")]
-        public double pick_rate { get; set; }
+        public double matches { get; set; }
+        
     }
     public class HeroAsset
     {
