@@ -1,0 +1,27 @@
+@page "/winrate"
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+<div>
+    <!-- Win Rates Table, shows character names, win rates and pick rates -->
+    <h2>Win Rates</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Character</th>
+                <th>Win Rate</th>
+                <th>Pick Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hero in heroes)
+            {
+                <tr>
+                    <td>@hero.id</td>
+                    <td>@hero.win_rate</td>
+                    <td>@hero.pick_rate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
