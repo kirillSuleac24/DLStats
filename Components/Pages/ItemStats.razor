@@ -52,7 +52,7 @@
     public class ItemStatists
     {
         [JsonPropertyName("item_id")]
-        public int item_id { get; set; }
+        public uint item_id { get; set; }
 
         [JsonPropertyName("wins")]
         public double wins { get; set; }
@@ -64,14 +64,14 @@
     public class ItemAsset
     {
         [JsonPropertyName("id")]
-        public int item_id { get; set; }
+        public uint item_id { get; set; }
         
         [JsonPropertyName("name")]
         public string name { get; set; } = "";
     }
     public class ItemRow
     {
-        public int item_id { get; set; }
+        public uint item_id { get; set; }
         public string name { get; set; } = "";
         public double win_rate { get; set; }
         public double pick_rate { get; set; }
