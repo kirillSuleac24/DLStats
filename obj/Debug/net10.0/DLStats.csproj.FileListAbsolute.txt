@@ -83,3 +83,4 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.pdb
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.genruntimeconfig.cache
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\DLStats.pdb
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\ref\DLStats.dll
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.sourcelink.json

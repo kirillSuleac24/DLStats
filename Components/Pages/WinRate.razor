@@ -30,9 +30,14 @@
     private List<HeroRow> heroes = new();
 
     //API Call for deadlock API to return hero stats and assets based on documentation
-    protected override async Task OnInitAsync()
+    protected override async Task OnInitializedAsync()
     {
         var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>("https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket");
         var hero_assets = await Http.GetFromJsonAsync<List<HeroAsset>>("https://api.deadlock-api.com/v1/assets/heroes");
     }
+
+    //Class Declarations
+    public class HeroStats {}
+    public class HeroAsset {}
+    public class HeroRow {}
 }
