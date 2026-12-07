@@ -1,5 +1,6 @@
 @page "/winrate"
 @using System.Net.Http.Json
+@using System.Text.Json.Serialization
 @inject HttpClient Http
 
 <div>
@@ -17,7 +18,7 @@
             @foreach (var hero in heroes)
             {
                 <tr>
-                    <td>@hero.id</td>
+                    <td>@hero.hero_id</td>
                     <td>@hero.win_rate</td>
                     <td>@hero.pick_rate</td>
                 </tr>
@@ -37,7 +38,21 @@
     }
 
     //Class Declarations
-    public class HeroStats {}
+    public class HeroStats
+    {
+        [JsonPropertyName("id")]
+        public int hero_id { get; set; }
+
+        [JsonPropertyName("win_rate")]
+        public double win_rate { get; set; }
+        [JsonPropertyName("pick_rate")]
+        public double pick_rate { get; set; }
+    }
     public class HeroAsset {}
-    public class HeroRow {}
+    public class HeroRow
+    {
+        public int hero_id { get; set; }
+        public double win_rate { get; set; }
+        public double pick_rate { get; set; }
+    }
 }
