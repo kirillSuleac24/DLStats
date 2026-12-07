@@ -7,7 +7,20 @@
     <!-- Win Rates Table, shows character names, win rates and pick rates -->
     <h2>Win Rates</h2>
     <form method = "get">
-        <select name = "rank"></select>
+        <select name = "rank">
+            <option value="allranks" selected="@(Rank == "allranks")">All Ranks</option>
+            <option value="brick" selected="@(Rank == "Brick")">Brick</option>
+            <option value="stone" selected="@(Rank == "Stone")">Stone</option>
+            <option value="iron" selected="@(Rank == "Iron")">Iron</option>
+            <option value="bronze" selected="@(Rank == "Bronze")">Bronze</option>
+            <option value="silver" selected="@(Rank == "Silver")">Silver</option>
+            <option value="gold" selected="@(Rank == "Gold")">Gold</option>
+            <option value="platinum" selected="@(Rank == "Platinum")">Platinum</option>
+            <option value="diamond" selected="@(Rank == "Diamond")">Diamond</option>
+            <option value="phantom" selected="@(Rank == "Phantom")">Phantom</option>
+            <option value="ascendant" selected="@(Rank == "Ascendant")">Ascendant</option>
+            <option value="eternus" selected="@(Rank == "Eternus")">Eternus</option>
+        </select>
     </form>
     <table>
         <thead>
