@@ -35,7 +35,12 @@
     {
         var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>("https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket");
         var hero_assets = await Http.GetFromJsonAsync<List<HeroAsset>>("https://api.deadlock-api.com/v1/assets/heroes");
-        heroes = hero_assets.Select(hero => new HeroRow {name = hero.name}).ToList();
+        Console.WriteLine($"First asset: {hero_assets?[0].hero_id}, '{hero_assets?[0].name}'");
+        heroes = hero_stats.Select(hero => new HeroRow {
+            hero_id = hero.hero_id,
+            name = hero_assets.Find(asset => asset.hero_id == hero.hero_id)?.name ?? $"Hero {hero.hero_id}",
+            pick_rate = hero.pick_rate
+            }).ToList();
     }
 
     //Class Declarations
@@ -46,7 +51,8 @@
 
         [JsonPropertyName("win_rate")]
         public double win_rate { get; set; }
-        [JsonPropertyName("pick_rate")]
+
+        [JsonPropertyName("matches")]
         public double pick_rate { get; set; }
     }
     public class HeroAsset
