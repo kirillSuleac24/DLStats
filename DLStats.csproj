@@ -13,6 +13,10 @@
   </ItemGroup>
     <ItemGroup>
   <Compile Remove="PlaywrightTests\**\*.cs" />
+  <Compile Remove="DLStatsWasm\**" />
+  <Content Remove="DLStatsWasm\**" />
+  <EmbeddedResource Remove="DLStatsWasm\**" />
+  <None Remove="DLStatsWasm\**" />
 </ItemGroup>
 
 </Project>

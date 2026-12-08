@@ -320,4 +320,4 @@ D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\bin\Debug\net10.0\
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\Debug\net10.0\PlaywrightTests.sourcelink.json
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\PlaywrightTests.csproj.nuget.dgspec.json
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\project.assets.json
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-5p81f3wt7g-5p81f3wt7g.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-sol2bobt58-sol2bobt58.gz

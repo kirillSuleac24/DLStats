@@ -1,0 +1,16 @@
+.topbar[b-899ydd813t] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.brand[b-899ydd813t], .topbar[b-899ydd813t]  .nav-link {
+    color: white;
+    text-decoration: none;
+}
+
+.topbar[b-899ydd813t]  .nav-link.active {
+    text-decoration: underline;
+}
