@@ -9,8 +9,9 @@ main[b-bea9i22r5v] {
     flex: 1;
 }
 
+
 .topbar[b-bea9i22r5v] {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    background-color: black;
 }
 
 .top-row[b-bea9i22r5v] {

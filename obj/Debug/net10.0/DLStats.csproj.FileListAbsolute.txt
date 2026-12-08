@@ -97,5 +97,5 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\4v4nluft80-{0}-0jioxc7s
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\3ipcyp18wv-{0}-gqh23gk738-gqh23gk738.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\odlh958hq4-{0}-gfaqhtuq22-gfaqhtuq22.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-zz0irbuy4n-zz0irbuy4n.gz
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\b4kdnnzoq7-{0}-e2t0kw755t-e2t0kw755t.gz
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ijzx5bp0uk-{0}-e2t0kw755t-e2t0kw755t.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\b4kdnnzoq7-{0}-4wzv26knq0-4wzv26knq0.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ijzx5bp0uk-{0}-4wzv26knq0-4wzv26knq0.gz
