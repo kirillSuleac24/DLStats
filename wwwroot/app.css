@@ -20,6 +20,11 @@ button, select, a.btn {
     box-sizing: border-box;
 }
 
+a.btn.btn-lg {
+    width: 200px;
+    height: 60px;
+}
+
 table {
     border-collapse: collapse;
 }

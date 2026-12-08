@@ -297,7 +297,6 @@ D:\College\BlazorCA\DLStats\bin\Debug\net10.0\zh-Hant\Microsoft.TestPlatform.Com
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\zh-Hant\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.csproj.AssemblyReference.cache
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-919bweqq2a-919bweqq2a.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\b4kdnnzoq7-{0}-4nkhkdp8fg-4nkhkdp8fg.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ijzx5bp0uk-{0}-4nkhkdp8fg-4nkhkdp8fg.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.csproj.Up2Date
@@ -321,3 +320,4 @@ D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\bin\Debug\net10.0\
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\Debug\net10.0\PlaywrightTests.sourcelink.json
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\PlaywrightTests.csproj.nuget.dgspec.json
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\PlaywrightTests\obj\project.assets.json
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-5p81f3wt7g-5p81f3wt7g.gz
