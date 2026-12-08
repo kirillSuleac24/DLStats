@@ -8,7 +8,7 @@ main[b-bea9i22r5v] {
     flex: 1;
 }
 
-.sidebar[b-bea9i22r5v] {
+.topbar[b-bea9i22r5v] {
     background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
 }
 
@@ -51,12 +51,7 @@ main[b-bea9i22r5v] {
         flex-direction: row;
     }
 
-    .sidebar[b-bea9i22r5v] {
-        width: 250px;
-        height: 100vh;
-        position: sticky;
-        top: 0;
-    }
+   
 
     .top-row[b-bea9i22r5v] {
         position: sticky;

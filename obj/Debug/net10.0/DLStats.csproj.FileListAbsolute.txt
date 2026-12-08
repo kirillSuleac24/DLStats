@@ -83,7 +83,6 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.genruntimeconfig.cache
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\DLStats.pdb
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\ref\DLStats.dll
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.sourcelink.json
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-p6or77oxos-p6or77oxos.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ru7nunfadn-{0}-8egckhy834-8egckhy834.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\u3tysv43fp-{0}-q8ghss9ou5-q8ghss9ou5.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\pje0i96evd-{0}-4iqw5g9rez-4iqw5g9rez.gz
@@ -99,3 +98,4 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ho2zco2xd1-{0}-7k8ygapj
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\4v4nluft80-{0}-0jioxc7svl-0jioxc7svl.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\3ipcyp18wv-{0}-gqh23gk738-gqh23gk738.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\odlh958hq4-{0}-gfaqhtuq22-gfaqhtuq22.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-1ie7a6kmr0-1ie7a6kmr0.gz
