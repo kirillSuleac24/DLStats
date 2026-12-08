@@ -22,7 +22,6 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\scopedcss\Components\Layout\NavMen
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\scopedcss\bundle\DLStats.styles.css
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\scopedcss\projectbundle\DLStats.bundle.scp.css
-D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-khy4lop6wu-khy4lop6wu.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\h2q3cbm041-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\v41geop8ey-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\5qagse0fhk-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -84,3 +83,19 @@ D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.genruntimeconfig.cache
 D:\College\BlazorCA\DLStats\bin\Debug\net10.0\DLStats.pdb
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\ref\DLStats.dll
 D:\College\BlazorCA\DLStats\obj\Debug\net10.0\DLStats.sourcelink.json
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\r7yggb9deb-{0}-p6or77oxos-p6or77oxos.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ru7nunfadn-{0}-8egckhy834-8egckhy834.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\u3tysv43fp-{0}-q8ghss9ou5-q8ghss9ou5.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\pje0i96evd-{0}-4iqw5g9rez-4iqw5g9rez.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\fp7p9q9d3o-{0}-sjl0dbqvqn-sjl0dbqvqn.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\8itorgxot0-{0}-18kwzxd2ka-18kwzxd2ka.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\dnuxzspsqo-{0}-owohrn205o-owohrn205o.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\wjwcdjc3la-{0}-52mnzk60p7-52mnzk60p7.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\erqw1d0lp6-{0}-j6oxx5ghve-j6oxx5ghve.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\73z0u71qhu-{0}-o3nzeyslky-o3nzeyslky.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\wxe47f9p2d-{0}-8qwy7exupy-8qwy7exupy.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\zk1y08x4wi-{0}-v5nxs5vb10-v5nxs5vb10.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\ho2zco2xd1-{0}-7k8ygapj1m-7k8ygapj1m.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\4v4nluft80-{0}-0jioxc7svl-0jioxc7svl.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\3ipcyp18wv-{0}-gqh23gk738-gqh23gk738.gz
+D:\College\BlazorCA\DLStats\obj\Debug\net10.0\compressed\odlh958hq4-{0}-gfaqhtuq22-gfaqhtuq22.gz

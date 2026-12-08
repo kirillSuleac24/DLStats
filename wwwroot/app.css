@@ -1,5 +1,13 @@
+@font-face {
+    font-family: 'Forevs';
+    src: url('fonts/forevs-font-family/ForevsDemo-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Forevs', serif;
+    ;
 }
 
 a, .btn-link {
