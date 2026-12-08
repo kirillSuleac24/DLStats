@@ -47,11 +47,9 @@ main[b-bea9i22r5v] {
 }
 
 @media (min-width: 641px) {
-    .page[b-bea9i22r5v] {
-        flex-direction: row;
+    article[b-bea9i22r5v] {
+        text-align: center;
     }
-
-   
 
     .top-row[b-bea9i22r5v] {
         position: sticky;
