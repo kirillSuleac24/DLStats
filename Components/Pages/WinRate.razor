@@ -21,7 +21,7 @@
             {
                 <tr>
                     <td>@hero.name</td>
-                    <td>@($"{hero.win_rate:F1}%")</td>
+                    <td class = "@(hero.win_rate < 50 ? "low-win-rate" : "high-win-rate")">@($"{hero.win_rate:F1}%")</td>
                     <td>@($"{hero.pick_rate:F1}%")</td>
                 </tr>
             }
