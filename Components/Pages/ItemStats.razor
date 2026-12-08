@@ -62,6 +62,9 @@
     }
 
     //Class Declarations
+    [SupplyParameterFromQuery(Name = "rank")]
+    public string? Rank { get; set; }
+    
     public class ItemStatists
     {
         [JsonPropertyName("item_id")]
