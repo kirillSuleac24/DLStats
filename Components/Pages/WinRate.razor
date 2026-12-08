@@ -2,19 +2,18 @@
 @using System.Net.Http.Json
 @using System.Text.Json.Serialization
 @inject HttpClient Http
+@rendermode InteractiveServer
 
 <div>
     <!-- Win Rates Table, shows character names, win rates and pick rates -->
     <h2>Win Rates</h2>
-    <form method = "get">
-        <select name = "rank"></select>
-    </form>
+    <RankFilter Rank="@Rank" />
     <table>
         <thead>
             <tr>
-                <th>Character</th>
-                <th>Win Rate</th>
-                <th>Pick Rate</th>
+                <th><button type="button" @onclick="SortName">Character</button></th>
+                <th><button type="button" @onclick="SortWinRate">Win Rate</button></th>
+                <th><button type="button" @onclick="SortPickRate">Pick Rate</button></th>
             </tr>
         </thead>
         <tbody>
@@ -32,12 +31,83 @@
 </div>
 
 @code {
+    int ncount = 0;
+    int wcount = 0;
+    int pcount = 0;
+    List<HeroRow> reset_list = new();
+    private void SortName()
+    {
+        ncount++;
+        if (ncount == 1)
+        {
+            heroes = heroes.OrderBy(hero => hero.name).ToList();
+        }
+        else if (ncount == 2)
+        {
+            heroes = heroes.OrderByDescending(hero => hero.name).ToList();
+        }
+        else
+        {
+            heroes = reset_list.ToList();
+            ncount = 0;
+        }
+    }
+
+    private void SortWinRate()
+    {
+        wcount++;
+        if (wcount == 1)
+        {
+            heroes = heroes.OrderByDescending(hero => hero.win_rate).ToList();
+        }
+        else if (wcount == 2)
+        {
+            heroes = heroes.OrderBy(hero => hero.win_rate).ToList();
+        }
+        else
+        {
+            heroes = reset_list.ToList();
+            wcount = 0;
+        }
+    }
+
+    private void SortPickRate()
+    {
+        pcount++;
+        if (pcount == 1)
+        {
+            heroes = heroes.OrderByDescending(hero => hero.pick_rate).ToList();
+        }
+        else if (pcount == 2)
+        {
+            heroes = heroes.OrderBy(hero => hero.pick_rate).ToList();
+        }
+        else
+        {
+            heroes = reset_list.ToList();
+            pcount = 0;
+        }
+    }
     private List<HeroRow> heroes = new();
 
     //API Call for deadlock API to return hero stats and assets based on documentation
     protected override async Task OnInitializedAsync()
     {
-        var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>("https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket");
+        
+        for(int i = 0; i < ranks.Length; i++)
+        {
+            if (Rank == ranks[i])
+            {
+                if (i == 0) {
+                    current_rank = "";
+                }
+                else
+                {
+                    current_rank = "&min_average_badge=" + (1 + (i*10)) + "&max_average_badge=" + (6 + (i*10));
+                }
+            }
+        }
+        var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>($"https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket{current_rank}");
         var hero_assets = await Http.GetFromJsonAsync<List<HeroAsset>>("https://api.deadlock-api.com/v1/assets/heroes");
         double total_matches = hero_stats.Sum(hero => hero.matches);
         heroes = hero_stats.Select(hero => new HeroRow {
@@ -46,9 +116,14 @@
             pick_rate = (hero.matches / total_matches) * 100 * 12,
             win_rate = (hero.wins / hero.matches) * 100
             }).ToList();
+        reset_list = heroes.ToList();
     }
 
     //Class Declarations
+    [SupplyParameterFromQuery(Name = "rank")]
+    public string? Rank { get; set; }
+    public string[] ranks = new string[] { "All Ranks", "Brick", "Stone", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Phantom", "Ascendant", "Eternus" };
+    public string current_rank { get; set; } = "";
     public class HeroStats
     {
         [JsonPropertyName("hero_id")]
