@@ -8,9 +8,10 @@
     <!-- Item Stats Table, shows character names, win rates and pick rates -->
     <h2>Item Stats</h2>
     <RankFilter Rank="@Rank" />
-    <table>
+    <table style = "margin-inline: auto;">
         <thead>
             <tr>
+                <th></th>
                 <th><button type="button" @onclick="SortName">Item</button></th>
                 <th><button type="button" @onclick="SortWinRate">Win Rate</button></th>
                 <th><button type="button" @onclick="SortPickRate">Pick Rate</button></th>
@@ -20,8 +21,9 @@
             @foreach (var item in items)
             {
                 <tr>
+                    <td><img src="@item.image" alt="" width="50" height="50" /></td>
                     <td>@item.name</td>
-                    <td>@($"{item.win_rate:F1}%")</td>
+                    <td class = "@(item.win_rate < 50 ? "low-win-rate" : "high-win-rate")">@($"{item.win_rate:F1}%")</td>
                     <td>@($"{item.pick_rate:F1}%")</td>
                 </tr>
             }
@@ -31,10 +33,8 @@
 </div>
 
 @code {
-    int ncount = 0;
-    int wcount = 0;
-    int pcount = 0;
-    List<ItemRow> reset_list = new();
+    //Sort functions, same as Win Rate ones
+    
     private void SortName()
     {
         ncount++;
@@ -88,11 +88,11 @@
             pcount = 0;
         }
     }
-    private List<ItemRow> items = new();
 
     //API Call for deadlock API to return hero stats and assets based on documentation
     protected override async Task OnInitializedAsync()
     {
+        //Rank filter, works the same as winrate rank filter
         for(int i = 0; i < ranks.Length; i++)
         {
             if (Rank == ranks[i])
@@ -106,24 +106,45 @@
                 }
             }
         }
+
+        //Calls for Item data
         var item_stats = await Http.GetFromJsonAsync<List<ItemStatists>>($"https://api.deadlock-api.com/v1/analytics/item-stats?bucket=no_bucket{current_rank}");
         var item_assets = await Http.GetFromJsonAsync<List<ItemAsset>>("https://api.deadlock-api.com/v1/assets/items");
+        
+        //Var for total matches, needed for win and pick rates
         double total_matches = item_stats.Sum(item => item.matches);
+        
+        //For ItemRow, Find is used to get corresponding name and image for the correct ID
+        //Win and Pick rate calculated same as winrate page
         items = item_stats.Select(item => new ItemRow {
             item_id = item.item_id,
             name = item_assets.Find(asset => asset.item_id == item.item_id)?.name ?? $"Item {item.item_id}",
             pick_rate = (item.matches / total_matches) * 100 * 12,
-            win_rate = (item.wins / item.matches) * 100
-            }).ToList();
+            win_rate = (item.wins / item.matches) * 100,
+            image = item_assets.Find(asset => asset.item_id == item.item_id)?.image
+        }).ToList();
+
+        //Var for sorting
         reset_list = items.ToList();
     }
 
-    //Class Declarations
+    //Variable Declarations
     [SupplyParameterFromQuery(Name = "rank")]
     public string? Rank { get; set; }
     public string[] ranks = new string[] { "All Ranks", "Brick", "Stone", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Phantom", "Ascendant", "Eternus" };
     public string current_rank { get; set; } = "";
+    //Counts for sorting
+    int ncount = 0;
+    int wcount = 0;
+    int pcount = 0;
+    //Lists for resetting sorting
+    List<ItemRow> reset_list = new();
+    private List<ItemRow> items = new();
 
+    //Variable Declarations
+
+    //ItemStatistics has important data for items, such as wins and total matches with specific item
+    //Had to name it ItemStatistics instead of ItemStats becuase for some reason I decided to use ItemStats as the name for this file
     public class ItemStatists
     {
         [JsonPropertyName("item_id")]
@@ -136,6 +157,8 @@
         public double matches { get; set; }
         
     }
+
+    //ItemAsset contains visual data such as ID for matching, name and images for specific items
     public class ItemAsset
     {
         [JsonPropertyName("id")]
@@ -143,12 +166,18 @@
         
         [JsonPropertyName("name")]
         public string name { get; set; } = "";
+
+        [JsonPropertyName("shop_image")]
+        public string image { get; set; } = "";
     }
+
+    //ItemRow is used for the display of each item in the page
     public class ItemRow
     {
         public uint item_id { get; set; }
         public string name { get; set; } = "";
         public double win_rate { get; set; }
         public double pick_rate { get; set; }
+        public string image { get; set; } = "";
     }
 }

@@ -11,6 +11,7 @@
     <table style = "margin-inline: auto;">
         <thead>
             <tr>
+                <th></th>
                 <th><button type="button" @onclick="SortName">Character</button></th>
                 <th><button type="button" @onclick="SortWinRate">Win Rate</button></th>
                 <th><button type="button" @onclick="SortPickRate">Pick Rate</button></th>
@@ -20,6 +21,7 @@
             @foreach (var hero in heroes)
             {
                 <tr>
+                    <td><img src="@hero.image" width="50" height="50" /></td>
                     <td>@hero.name</td>
                     <td class = "@(hero.win_rate < 50 ? "low-win-rate" : "high-win-rate")">@($"{hero.win_rate:F1}%")</td>
                     <td>@($"{hero.pick_rate:F1}%")</td>
@@ -31,10 +33,7 @@
 </div>
 
 @code {
-    int ncount = 0;
-    int wcount = 0;
-    int pcount = 0;
-    List<HeroRow> reset_list = new();
+    //Sorting functions, all work the same, click once to sort ascending, click again to sort descending, click again to reset
     private void SortName()
     {
         ncount++;
@@ -88,12 +87,13 @@
             pcount = 0;
         }
     }
-    private List<HeroRow> heroes = new();
+    
 
     //API Call for deadlock API to return hero stats and assets based on documentation
     protected override async Task OnInitializedAsync()
     {
-        
+        //Rank filter logic, if rank is not specified, url is same, if rank is specified, the url is changed to find data only for that rank.
+        //The data however is filtered by "average rank badge" so by replacing the rank name with its corresponding average badge, the filter will be applied successfully
         for(int i = 0; i < ranks.Length; i++)
         {
             if (Rank == ranks[i])
@@ -107,23 +107,48 @@
                 }
             }
         }
+
+        //Call for hero stats and hero assets from the API, applied filter if needed
         var hero_stats = await Http.GetFromJsonAsync<List<HeroStats>>($"https://api.deadlock-api.com/v1/analytics/hero-stats?bucket=no_bucket{current_rank}");
         var hero_assets = await Http.GetFromJsonAsync<List<HeroAsset>>("https://api.deadlock-api.com/v1/assets/heroes");
+        
+        //Total matches, needed to find pick and win rates
         double total_matches = hero_stats.Sum(hero => hero.matches);
+        
+        //This is for the HeroRow, have to use Find to match hero name and ID to display name rather than ID
+        //Pick rate has to be multiplied by 100 for percent and multiplied by 12, as each game contains 12 players
+        //Win rate just multiplied by 100
+        //Find is used for image for the same reason as name, so it can return image based on correct hero
         heroes = hero_stats.Select(hero => new HeroRow {
             hero_id = hero.hero_id,
             name = hero_assets.Find(asset => asset.hero_id == hero.hero_id)?.name ?? $"Hero {hero.hero_id}",
             pick_rate = (hero.matches / total_matches) * 100 * 12,
-            win_rate = (hero.wins / hero.matches) * 100
-            }).ToList();
+            win_rate = (hero.wins / hero.matches) * 100,
+            image = hero_assets.Find(asset => asset.hero_id == hero.hero_id)?.images?.GetValueOrDefault("icon_image_small"),
+        }).ToList();
+
+        //Reset list used for sorting by character, win rate and pick rate
         reset_list = heroes.ToList();
     }
 
-    //Class Declarations
+    //Variable Declarations
     [SupplyParameterFromQuery(Name = "rank")]
     public string? Rank { get; set; }
     public string[] ranks = new string[] { "All Ranks", "Brick", "Stone", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Phantom", "Ascendant", "Eternus" };
     public string current_rank { get; set; } = "";
+    
+        //Counters for sort functions
+    int ncount = 0;
+    int wcount = 0;
+    int pcount = 0;
+        //Both used for sort and reset hero table
+    List<HeroRow> reset_list = new();
+    private List<HeroRow> heroes = new();
+
+
+    //Class Declarations
+
+    //HeroStats contains most important data like win rates and pick rates
     public class HeroStats
     {
         [JsonPropertyName("hero_id")]
@@ -136,6 +161,8 @@
         public double matches { get; set; }
         
     }
+
+    //HeroAsset contains visual data like the names, ids and images of heroes.
     public class HeroAsset
     {
         [JsonPropertyName("id")]
@@ -143,12 +170,21 @@
         
         [JsonPropertyName("name")]
         public string name { get; set; } = "";
+
+        //Images returned as object rather than string like item images
+        [JsonPropertyName("images")]
+        public Dictionary<string, string?>? images { get; set; }
+
+        
     }
+
+    //HeroRow will be the structure used to display hero data in the table
     public class HeroRow
     {
         public int hero_id { get; set; }
         public string name { get; set; } = "";
         public double win_rate { get; set; }
         public double pick_rate { get; set; }
+        public string? image { get; set; }
     }
 }
