@@ -35,7 +35,20 @@
     //API Call for deadlock API to return hero stats and assets based on documentation
     protected override async Task OnInitializedAsync()
     {
-        var item_stats = await Http.GetFromJsonAsync<List<ItemStatists>>("https://api.deadlock-api.com/v1/analytics/item-stats?bucket=no_bucket");
+        for(int i = 0; i < ranks.Length; i++)
+        {
+            if (Rank == ranks[i])
+            {
+                if (i == 0) {
+                    current_rank = "";
+                }
+                else
+                {
+                    current_rank = "&min_average_badge=" + (1 + (i*10)) + "&max_average_badge=" + (6 + (i*10));
+                }
+            }
+        }
+        var item_stats = await Http.GetFromJsonAsync<List<ItemStatists>>($"https://api.deadlock-api.com/v1/analytics/item-stats?bucket=no_bucket{current_rank}");
         var item_assets = await Http.GetFromJsonAsync<List<ItemAsset>>("https://api.deadlock-api.com/v1/assets/items");
         double total_matches = item_stats.Sum(item => item.matches);
         items = item_stats.Select(item => new ItemRow {
@@ -49,7 +62,9 @@
     //Class Declarations
     [SupplyParameterFromQuery(Name = "rank")]
     public string? Rank { get; set; }
-    
+    public string[] ranks = new string[] { "All Ranks", "Brick", "Stone", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Phantom", "Ascendant", "Eternus" };
+    public string current_rank { get; set; } = "";
+
     public class ItemStatists
     {
         [JsonPropertyName("item_id")]
