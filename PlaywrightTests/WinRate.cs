@@ -7,6 +7,7 @@ namespace PlaywrightTests;
 [TestClass]
 public class WinRateTest : PageTest
 {
+    //Title check
     [TestMethod]
     public async Task HasTitle()
     {
@@ -14,6 +15,7 @@ public class WinRateTest : PageTest
         await Expect(Page).ToHaveTitleAsync(new Regex("DeadLock Win Rates"));
     }
 
+    //Rank filter check, when rank is applied, the URL should show the change
     [TestMethod]
     public async Task RankFilter()
     {

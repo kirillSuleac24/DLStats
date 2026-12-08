@@ -7,6 +7,7 @@ namespace PlaywrightTests;
 [TestClass]
 public class HomePageTest : PageTest
 {
+    //Title check
     [TestMethod]
     public async Task HasTitle()
     {
@@ -14,6 +15,7 @@ public class HomePageTest : PageTest
         await Expect(Page).ToHaveTitleAsync(new Regex("DeadLock Stats"));
     }
 
+    //Home page button check, the item stat should bring you to item page and the hero win rate button should bring you to hero win rate page
     [TestMethod]
     public async Task HomePageButtons()
     {
@@ -25,7 +27,8 @@ public class HomePageTest : PageTest
         await Page.GetByRole(AriaRole.Link, new() { Name = "Go To Hero Win Rates" }).ClickAsync();
         await Expect(Page).ToHaveTitleAsync(new Regex("DeadLock Win Rates"));
     }
-
+    
+    //Nav bar button check, the item stat should bring you to item page and the hero win rate button should bring you to hero win rate page
     [TestMethod]
     public async Task NavBarButtons()
     {
