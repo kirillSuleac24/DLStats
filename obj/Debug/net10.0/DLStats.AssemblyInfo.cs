@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DLStats")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0798c522cd4c5f892b07bd73eda96f4886dd1e33")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37060e6e5836bb910263fa86cdfc8b64fcc060a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("DLStats")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DLStats")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
