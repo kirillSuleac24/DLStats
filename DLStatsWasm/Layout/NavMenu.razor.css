@@ -1,0 +1,16 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.brand, .topbar ::deep .nav-link {
+    color: white;
+    text-decoration: none;
+}
+
+.topbar ::deep .nav-link.active {
+    text-decoration: underline;
+}

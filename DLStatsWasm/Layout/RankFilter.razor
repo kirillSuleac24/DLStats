@@ -1,0 +1,18 @@
+<form method = "get">
+        <select name = "rank">
+            @foreach (var rank in ranks)
+            {
+                <option value="@rank" selected="@(Rank == rank)">@rank</option>
+            }
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+@code {
+    [Parameter]
+    public string? Rank { get; set; }
+
+    public string[] ranks = new string[] { "All Ranks", "Brick", "Stone", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Phantom", "Ascendant", "Eternus" };
+
+
+}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>DeadLock Stats</title>
+    <script>
+        // GitHub Pages serves this file for unknown paths (e.g. /DLStats/winrate).
+        // Save the requested URL and load the app, which restores it (see index.html).
+        sessionStorage.redirect = location.href;
+        var segments = location.pathname.split('/');
+        var isProjectSite = location.hostname.endsWith('github.io');
+        var root = isProjectSite ? '/' + segments[1] + '/' : '/';
+        location.replace(location.origin + root);
+    </script>
+</head>
+<body></body>
+</html>
